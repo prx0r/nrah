@@ -1,0 +1,37 @@
+{
+  "schema": "agentic-infra.manifest.v1",
+  "description": "The machine resolver for the reusable agentic-infra scaffolding. Every doc/script -> id + owner + validator.",
+  "date": "2026-08-16",
+  "docs": {
+    "README.md": {"id": "ai:readme", "owner": "all", "role": "the project index (how to stand up a new project)", "validator": "check.py --refs"},
+    "AGENTS.md": {"id": "ai:agents", "owner": "all", "role": "the governing rules + anti-mess standard", "validator": "check.py --refs"},
+    "CODING-AGENT.md": {"id": "ai:coding-agent", "owner": "all", "role": "the strict operational discipline", "validator": "check.py --refs"},
+    "HANDSOVER-TEMPLATE.md": {"id": "ai:handover-template", "owner": "all", "role": "the canonical handover spec", "validator": "check.py --refs"},
+    "VISION.md": {"id": "ai:vision", "owner": "all", "role": "the reusable agentic operating system vision", "validator": "check.py --refs"},
+    "docs/NAVIGATION.md": {"id": "ai:nav", "owner": "all", "role": "the master index (resolve anything)", "validator": "check.py --refs"},
+    "docs/SUMMARY.md": {"id": "ai:summary", "owner": "all", "role": "the table of contents", "validator": "check.py --refs"},
+    "docs/VISION-SYSTEMS.md": {"id": "ai:vision-systems", "owner": "all", "role": "compose multiple agentic-infra systems into a cohesive organism", "validator": "check.py --refs"},
+    "docs/guide/AUTONOMOUS.md": {"id": "ai:guide-autonomous", "owner": "all", "role": "the set-and-forget flow (one autonomous system)", "validator": "check.py --refs"},
+    "docs/guide/HERMES.md": {"id": "ai:guide-hermes", "owner": "all", "role": "how Hermes executes (subagents, review, cron, cryptography)", "validator": "check.py --refs"},
+    "docs/recipes/recipes.md": {"id": "ai:recipes", "owner": "all", "role": "every command, one autonomous system", "validator": "check.py --refs"},
+    "docs/reference/checkpoint.md": {"id": "ai:ref-checkpoint", "owner": "all", "role": "the checkpoint DAG kernel reference", "validator": "check.py --refs"},
+    "docs/reference/objective.md": {"id": "ai:ref-objective", "owner": "all", "role": "the objective kernel reference", "validator": "check.py --refs"},
+    "docs/reference/run_recorder.md": {"id": "ai:ref-run_recorder", "owner": "all", "role": "the run recorder + provenance reference", "validator": "check.py --refs"},
+    "docs/reference/schemas.md": {"id": "ai:ref-schemas", "owner": "all", "role": "the schema contracts reference", "validator": "check.py --refs"}
+  },
+  "implementation": {
+    "check.py": {"id": "ai:gate", "owner": "all", "role": "the drift gate (manifest + refs + data)", "validator": "run: python3 check.py --status"},
+    "agent/run.py": {"id": "ai:agent:run", "owner": "all", "role": "the orchestrator (every step logs + content-addresses; step_autonomous = set-and-forget DAG driver)", "validator": "run: python3 agent/run.py --step report"},
+    "agent/verify.py": {"id": "ai:agent:verify", "owner": "all", "role": "the verification gate", "validator": "run: python3 agent/verify.py --registry"},
+    "agent/audit.py": {"id": "ai:agent:audit", "owner": "all", "role": "the golden-file audit", "validator": "run: python3 agent/audit.py --list"},
+    "agent/trace.py": {"id": "ai:agent:trace", "owner": "all", "role": "the centralized trace", "validator": "run: python3 agent/trace.py --all"},
+    "agent/memory.py": {"id": "ai:agent:memory", "owner": "all", "role": "the DML deterministic memory", "validator": "run: python3 agent/memory.py"},
+    "agent/ramwatch.py": {"id": "ai:agent:ramwatch", "owner": "all", "role": "the RAM/CPU budget watchdog", "validator": "run: python3 agent/ramwatch.py"},
+    "pipeline/run_recorder.py": {"id": "ai:kernel:run_recorder", "owner": "all", "role": "content-addressed runs + nanopublication + eigenius kind", "validator": "import"},
+    "pipeline/schemas.py": {"id": "ai:kernel:schemas", "owner": "all", "role": "the canonical data contracts", "validator": "run: python3 pipeline/schemas.py"},
+    "pipeline/checkpoint.py": {"id": "ai:kernel:checkpoint", "owner": "all", "role": "the vision->checkpoint DAG (define/decompose/advance/next/status)", "validator": "run: python3 pipeline/checkpoint.py --status"},
+    "pipeline/objective.py": {"id": "ai:kernel:objective", "owner": "all", "role": "the objective-function kernel (weighted multi-axis scoring + pick_next prioritization)", "validator": "run: python3 pipeline/objective.py --demo"},
+    "pipeline/system.py": {"id": "ai:kernel:system", "owner": "all", "role": "the modular system contract (role + interface + compose/validate an organism)", "validator": "run: python3 pipeline/system.py --compose data/systems.json"},
+    "agent/test_objective.py": {"id": "ai:agent:test_objective", "owner": "all", "role": "the objective-kernel smoke test (7 assertions)", "validator": "run: python3 agent/test_objective.py"}
+  }
+}
